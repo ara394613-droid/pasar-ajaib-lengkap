@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b4d" />
+  <title>Pasar Ajaib — Pasar Matematika Kelas 4</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand-mark">🧺</div>
+      <div><strong>PASAR AJAIB</strong><small>Belajar matematika sambil berdagang</small></div>
+      <div class="topbar-tools"><button id="audio-toggle" class="audio-toggle" type="button" aria-pressed="true" aria-label="Matikan efek suara">🔊 Suara aktif</button><span class="top-pill">KELAS 4</span></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PASAR TRADISIONAL • PETUALANGAN MATEMATIKA</p>
+          <h1>Selamat datang<br><em>di Pasar Ajaib!</em></h1>
+          <p class="lead">Jadilah pedagang cerdas, hitung dengan teliti, dan jadikan lapakmu paling sukses.</p>
+        </div>
+        <div class="market-art" aria-hidden="true"><span>🍉</span><span>🥬</span><span>🥚</span><span>🥕</span><span>🧺</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Pilih halaman">
+        <button class="tab active" data-tab="student">Masuk sebagai siswa</button>
+        <button class="tab" data-tab="teacher">Dashboard guru</button>
+      </nav>
+
+      <section id="student" class="panel">
+        <h2>🧑‍🌾 Masuk ke pasar</h2>
+        <p class="muted">Masukkan kode ruangan dari guru. Gunakan nama yang mudah dikenali.</p>
+        <form id="join-form" class="form-grid">
+          <label>Kode ruangan<input id="room-code" maxlength="5" minlength="5" placeholder="ABCDE" autocomplete="off" required /></label>
+          <label>Nama pemain<input id="student-name" maxlength="20" placeholder="Contoh: Budi" required /></label>
+          <label class="wide">Pilih avatar
+            <div id="avatar-picker" class="avatar-grid"></div>
+          </label>
+          <button class="primary wide" type="submit">Masuk ke pasar →</button>
+        </form>
+        <p id="student-message" class="message" role="status"></p>
+      </section>
+
+      <section id="teacher" class="panel hidden">
+        <div id="teacher-login">
+          <h2>📋 Dashboard guru</h2>
+          <p class="muted">Masuk menggunakan akun guru Firebase Authentication.</p>
+          <form id="login-form" class="form-grid">
+            <label>Email guru<input id="teacher-email" type="email" placeholder="guru@sekolah.id" required /></label>
+            <label>Kata sandi<input id="teacher-password" type="password" required /></label>
+            <button class="primary wide" type="submit">Masuk sebagai guru</button>
+          </form>
+        </div>
+        <div id="teacher-dashboard" class="hidden">
+          <div class="dashboard-heading">
+            <div><h2>Dashboard guru</h2><p id="teacher-email-label" class="muted"></p></div>
+            <button id="logout-button" class="secondary">Keluar</button>
+          </div>
+          <div id="no-room">
+            <h3>Buat ruangan baru</h3>
+            <p class="muted">Satu ruangan dapat menampung hingga 30 siswa.</p>
+            <button id="create-room" class="primary">＋ Buat ruangan</button>
+          </div>
+          <div id="room-dashboard" class="hidden">
+            <div class="room-code-card">
+              <div><span class="eyebrow">KODE RUANGAN</span><strong id="room-code-display">-----</strong><small>Bagikan kode ini kepada siswa.</small></div>
+              <button id="copy-code" class="secondary">Salin kode</button>
+            </div>
+            <div class="control-row">
+              <button id="start-button" class="primary">▶ Mulai</button>
+              <button id="pause-button" class="secondary">Ⅱ Jeda</button>
+              <button id="end-button" class="danger">■ Akhiri</button>
+            </div>
+            <div class="settings">
+              <h3>⚙️ Pengaturan permainan</h3>
+              <div class="settings-grid">
+                <label>Jumlah hari<input id="setting-days" type="number" min="1" max="10" value="5" /></label>
+                <label>Durasi per hari (menit)<input id="setting-duration" type="number" min="1" max="15" value="4" /></label>
+                <label>Modal awal (rupiah)<input id="setting-capital" type="number" min="10000" step="5000" value="100000" /></label>
+                <label>Kesulitan awal<select id="setting-difficulty"><option value="mudah">Mudah</option><option value="sedang">Sedang</option><option value="sulit">Sulit</option></select></label>
+                <label class="check"><input id="setting-events" type="checkbox" checked /> Kejutan pasar aktif</label>
+                <label class="check"><input id="setting-calculator" type="checkbox" /> Kalkulator diizinkan</label>
+              </div>
+              <button id="save-settings" class="primary">Simpan pengaturan</button>
+              <p id="settings-message" class="message"></p>
+            </div>
+            <div class="students-section">
+              <div class="section-heading"><h3>👥 Siswa di ruangan</h3><span id="student-count" class="count">0 / 30</span></div>
+              <div class="export-actions"><button id="export-roster" class="secondary" type="button">⬇ Ekspor daftar siswa (CSV)</button><button id="export-products" class="secondary" type="button">⬇ Ekspor katalog barang (CSV)</button></div><div id="student-list" class="student-list"><p class="muted">Menunggu siswa masuk…</p></div>
+            </div>
+            <p id="room-message" class="message"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="player-room" class="panel hidden">
+        <div class="dashboard-heading"><div><p class="eyebrow">KAMU SUDAH BERGABUNG</p><h2 id="player-greeting">Halo!</h2></div><span id="player-status" class="status">Menunggu guru</span></div>
+        <div class="room-code-card"><div><span class="eyebrow">RUANGAN</span><strong id="player-room-code">-----</strong><small>Jangan tutup halaman agar tetap terhubung.</small></div></div>
+        <h3>Teman satu pasar</h3>
+        <div id="player-roster" class="student-list" aria-live="polite"></div>
+        <div class="market-world">
+          <div>
+            <div id="market-stage" class="market-stage" role="img" aria-label="Pasar tradisional Indonesia dalam tampilan tiga dimensi">
+              <div class="market-scene-label">🧺 PASAR AJAIB · PASAR PAGI</div>
+              <div class="market-hint">Geser untuk melihat pasar · Cubit atau gulir untuk memperbesar</div>
+            </div>
+            <p class="muted">Pasar 3D dibuat dari model prosedural. Gunakan kualitas rendah jika perangkat terasa lambat.</p>
+          </div>
+          <aside class="market-side" aria-label="Pengaturan tampilan pasar">
+            <div class="market-card">
+              <div class="market-status"><span class="market-dot"></span> PASAR SEDANG BUKA</div>
+              <h3>Selamat datang di pasar!</h3>
+              <p>Lihat lapak sayur, buah, sembako, ikan, dan kain. Pembeli berjalan di lorong pasar sementara pedagang menyiapkan dagangan.</p>
+              <div class="market-legend"><span>🥬 Sayur</span><span>🍉 Buah</span><span>🐟 Ikan</span><span>🧺 Sembako</span></div>
+            </div>
+            <div class="market-card">
+              <h3>⚙️ Kualitas grafik</h3>
+              <p>Pilih sesuai kemampuan HP atau laptop.</p>
+              <div class="market-controls" id="market-quality">
+                <button type="button" data-quality="low">Rendah</button>
+                <button type="button" data-quality="medium" class="active">Sedang</button>
+                <button type="button" data-quality="high">Tinggi</button>
+              </div>
+              <label class="market-reduce-motion"><input id="reduce-motion" type="checkbox" /> Kurangi animasi</label>
+            </div>
+            <div class="market-card">
+              <h3>🎬 Coba interaksi</h3>
+              <p>Kenali kegiatan di pasar.</p>
+              <div class="market-actions">
+                <button type="button" id="market-greet">👋 Sapa pembeli</button>
+                <button type="button" id="market-weigh">⚖️ Timbang barang</button>
+                <button type="button" id="market-pack">🛍️ Kemas belanjaan</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <p class="muted">Permainan akan dimulai oleh guru. Progres sesi disimpan di ruangan.</p>
+      </section>
+    </main>
+    <footer> PASAR AJAIB · Media belajar Matematika · Kurikulum Merdeka</footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
